@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hand Gesture Magic Art ✨</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+  <video id="webcam" autoplay playsinline muted></video>
+  <canvas id="drawCanvas"></canvas>
+  <canvas id="effectCanvas"></canvas>
+
+  <div id="ui">
+    <div id="buttonPanel">
+
+      <div class="btnRow">
+        <button id="btnAirDraw"       onclick="setMode('airDraw')">✏️ Air Draw</button>
+        <button id="btnSignature"     onclick="setMode('signature')">✍️ Signature</button>
+        <button id="btnMagicBubble"   onclick="setMode('magicBubble')">🔮 Magic Bubble</button>
+        <button id="btnParticleBurst" onclick="setMode('particleBurst')">💫 Particle Burst</button>
+      </div>
+
+      <div class="btnRow">
+        <button id="btnSpellCast"  onclick="setMode('spellCast')">🪄 Spell Cast</button>
+        <button id="btnElements"   onclick="setMode('elements')">🌊 Elements</button>
+        <button id="btnGalaxy"     onclick="setMode('galaxy')">🌌 Galaxy</button>
+        <button id="btnMirror"     onclick="setMode('mirror')">👻 Mirror</button>
+        <button id="btnBubblePop"  onclick="setMode('bubblePop')">🫧 Bubble Pop</button>
+        <button id="btnGravity"    onclick="setMode('gravity')">⚡ Gravity</button>
+      </div>
+
+      <div class="btnRow">
+        <button id="btnGame" onclick="setMode('game')">👾 Supernatural Game</button>
+      </div>
+
+      <div class="btnRow" id="elementSubBtns" style="display:none">
+        <button id="elFire"      onclick="setElement('fire')">🔥 Fire</button>
+        <button id="elWater"     onclick="setElement('water')">💧 Water</button>
+        <button id="elLightning" onclick="setElement('lightning')">⚡ Lightning</button>
+        <button id="elNature"    onclick="setElement('nature')">🌿 Nature</button>
+      </div>
+
+      <div class="btnRow" id="mirrorSubBtns" style="display:none">
+        <button id="mirH" onclick="setMirrorType('horizontal')">↔️ Horizontal</button>
+        <button id="mirV" onclick="setMirrorType('vertical')">↕️ Vertical</button>
+        <button id="mirQ" onclick="setMirrorType('quad')">✳️ Quad</button>
+      </div>
+
+      <div class="btnRow" id="gameElementBtns" style="display:none">
+        <button id="gElFire"      onclick="setGameElement('fire')">🔥 Fire</button>
+        <button id="gElWater"     onclick="setGameElement('water')">💧 Water</button>
+        <button id="gElLightning" onclick="setGameElement('lightning')">⚡ Lightning</button>
+        <button id="gElNature"    onclick="setGameElement('nature')">🌿 Nature</button>
+      </div>
+
+      <div class="btnRow">
+        <button id="btnPhotoBooth" onclick="triggerPhotoBooth()">📸 Photo Booth</button>
+        <button id="btnColor"      onclick="cycleColor()">🎨 Color: Purple</button>
+        <button id="btnClear"      onclick="clearDrawing()">🗑️ Clear</button>
+        <button id="btnSave"       onclick="saveImage()">💾 Save</button>
+      </div>
+
+    </div>
+
+    <div id="statusBar">
+      <span id="statusText">🔄 Starting...</span>
+    </div>
+
+    <div id="livesDisplay" style="display:none">❤️❤️❤️</div>
+    <div id="scoreDisplay" style="display:none">⚔️ Score: 0</div>
+    <div id="popupText"></div>
+    <div id="toast"></div>
+
+    <div id="photoPreview" style="display:none" onclick="hidePhoto()">
+      <img id="photoImg"/>
+      <div id="photoWatermark">✨ Hand Gesture Magic Art</div>
+    </div>
+
+    <div id="gameOverScreen" style="display:none">
+      <h1>GAME OVER</h1>
+      <p id="finalScore"></p>
+      <p id="finalEnemies"></p>
+      <button onclick="restartGame()">🔄 Play Again</button>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
